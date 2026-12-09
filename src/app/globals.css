@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #09090b;
+  --bg-elevated: #111114;
+  --bg-surface: #16161a;
+  --text-primary: #f4f1ea;
+  --text-secondary: #b2aea5;
+  --text-muted: #7e7a72;
+  --accent: #3b82f6;
+  --accent-bright: #60a5fa;
+  --accent-subtle: rgba(59, 130, 246, 0.12);
+  --border-subtle: rgba(244, 241, 234, 0.08);
+  --border-strong: rgba(244, 241, 234, 0.18);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
+
+@theme inline {
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--text-primary);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(59, 130, 246, 0.35);
+  color: var(--text-primary);
+}
+
+/* Subtle editorial grid backdrop */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(244, 241, 234, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 241, 234, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Accessible keyboard focus ring */
+:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Reduced motion guardrails */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

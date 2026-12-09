@@ -1,0 +1,57 @@
+import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
+import { recordAuditLog, saveSiteSettings } from "@/lib/db";
+import {
+  assertSameOrigin,
+  getClientIp,
+  hashIp,
+  isSafeUrl,
+} from "@/lib/security";
+import { SiteConfig } from "@/lib/site-types";
+
+export async function PUT(request: Request) {
+  if (!assertSameOrigin(request)) {
+    return NextResponse.json({ ok: false, error: "Forbidden origin" }, { status: 403 });
+  }
+
+  try {
+    const patch = (await request.json()) as Partial<Omit<SiteConfig, "projects">>;
+
+    // Validate URL fields against XSS protocols
+    const urlsToCheck = [
+      patch.resumeUrl,
+      patch.portraitUrl,
+      patch.buttons?.navCtaHref,
+      patch.buttons?.heroPrimaryHref,
+      patch.buttons?.heroSecondaryHref,
+      ...(patch.socials?.map((s) => s.href) ?? []),
+    ];
+
+    for (const u of urlsToCheck) {
+      if (!isSafeUrl(u)) {
+        return NextResponse.json(
+          { ok: false, error: `Unsafe URL detected: ${u}` },
+          { status: 400 }
+        );
+      }
+    }
+
+    const updated = await saveSiteSettings(patch);
+    await recordAuditLog("site_settings_updated", hashIp(getClientIp(request)), {
+      keys: Object.keys(patch),
+    });
+
+    revalidatePath("/", "layout");
+    revalidatePath("/projects");
+
+    return NextResponse.json({ ok: true, config: updated });
+  } catch (err) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: err instanceof Error ? err.message : "Failed to update settings",
+      },
+      { status: 500 }
+    );
+  }
+}
