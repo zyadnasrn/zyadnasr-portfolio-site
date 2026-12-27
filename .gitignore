@@ -32,6 +32,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # local runtime data & supabase temp
 .data/
@@ -43,3 +44,11 @@ supabase/.temp/
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local/editor and AI working files
+AGENTS.md
+documents/
+src/ZYAD_NASR_CV.pdf
+Picsart_26-05-16_03-26-35-955.png
+/zyad-popout.png
+/zyad-portrait.jpg

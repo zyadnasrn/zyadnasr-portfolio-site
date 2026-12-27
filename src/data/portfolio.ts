@@ -79,9 +79,8 @@ export const portfolioData: PortfolioData = {
   shortBio:
     "I engineer full-stack web and cross-platform software with TypeScript, React, Next.js, and Node.js—focusing on clean system boundaries, predictable data flow, and interfaces that feel fast and deliberate.",
   heroEyebrow: "FULL-STACK DEVELOPER / SOFTWARE ENGINEER",
-  heroHeadline: "I build digital products that are fast, thoughtful, and built to last.",
-  heroSupporting:
-    "From server-verified authentication and Prisma data models to motion-choreographed Next.js interfaces, I design and ship end-to-end software with clarity and restraint.",
+  heroHeadline: "I'm Zyad Nasr, a software engineer. I build web apps, APIs and mobile apps.",
+  heroSupporting: "",
   // Add your direct contact email when ready (e.g. "hello@zyadnasr.dev").
   email: null,
   // Add a path to a real PDF in /public (e.g. "/zyad-nasr-resume.pdf") to enable the download button.

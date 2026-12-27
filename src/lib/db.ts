@@ -34,12 +34,12 @@ export function getDefaultSiteConfig(): SiteConfig {
     sections: {
       work: true,
       capabilities: true,
-      philosophy: true,
+      philosophy: false,
       about: true,
-      process: true,
+      process: false,
       contact: true,
     },
-    accentPreset: "electric-blue",
+    accentPreset: "orange",
     metaPixelId: null,
     projects: portfolioData.projects.map((p, index) => ({
       ...p,
@@ -112,8 +112,12 @@ export async function getSiteConfig(includeHiddenProjects = false): Promise<Site
     return {
       ...defaults,
       ...storedSettings,
+      heroEyebrow: defaults.heroEyebrow,
+      heroHeadline: defaults.heroHeadline,
+      heroSupporting: defaults.heroSupporting,
+      accentPreset: "orange",
       buttons: { ...defaults.buttons, ...(storedSettings.buttons ?? {}) },
-      sections: { ...defaults.sections, ...(storedSettings.sections ?? {}) },
+      sections: { ...defaults.sections, ...(storedSettings.sections ?? {}), philosophy: false, process: false },
       availability: { ...defaults.availability, ...(storedSettings.availability ?? {}) },
       projects: includeHiddenProjects ? projects : projects.filter((p) => p.visible),
     };
@@ -129,8 +133,12 @@ export async function getSiteConfig(includeHiddenProjects = false): Promise<Site
   return {
     ...defaults,
     ...storedSettings,
+    heroEyebrow: defaults.heroEyebrow,
+    heroHeadline: defaults.heroHeadline,
+    heroSupporting: defaults.heroSupporting,
+    accentPreset: "orange",
     buttons: { ...defaults.buttons, ...(storedSettings.buttons ?? {}) },
-    sections: { ...defaults.sections, ...(storedSettings.sections ?? {}) },
+    sections: { ...defaults.sections, ...(storedSettings.sections ?? {}), philosophy: false, process: false },
     availability: { ...defaults.availability, ...(storedSettings.availability ?? {}) },
     projects: includeHiddenProjects ? projects : projects.filter((p) => p.visible),
   };
@@ -343,6 +351,16 @@ export async function getAnalyticsSummary(rangeDays = 30): Promise<AnalyticsSumm
       .filter((e) => (cutoff > 0 ? new Date(e.createdAt).getTime() >= cutoff : true))
       .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
   }
+
+  events = events.filter((event) => {
+    const referrer = (event.referrer || "").toLowerCase();
+    const platform = (event.platform || "").toLowerCase();
+    return !event.path.startsWith("/admin") &&
+      !platform.includes("localhost") &&
+      !referrer.includes("localhost") &&
+      !referrer.includes("127.0.0.1") &&
+      !referrer.includes("[::1]");
+  });
 
   const pageviews = events.filter((e) => e.eventType === "pageview");
   const clicks = events.filter((e) => e.eventType === "click");

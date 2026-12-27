@@ -17,7 +17,7 @@ export default async function ProjectsPage() {
   const config = await getSiteConfig(false);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#09090B] text-[#F4F1EA]">
+    <div className="flex min-h-screen flex-col bg-[#F3F3EF] text-[#0B0C0D]">
       <Navbar config={config} />
       <main id="main-content" className="flex-1">
         <ProjectsArchiveClient config={config} />

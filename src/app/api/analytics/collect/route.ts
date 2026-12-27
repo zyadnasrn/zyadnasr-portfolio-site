@@ -69,6 +69,7 @@ function detectPlatform(body: CollectPayload): string {
 }
 
 export async function POST(request: Request) {
+  const host = (request.headers.get("x-forwarded-host") || request.headers.get("host") || "").split(":")[0].toLowerCase();
   const ip = getClientIp(request);
   const limit = checkRateLimit(`analytics:${ip}`, 120, 60_000);
   if (!limit.allowed) {
@@ -91,6 +92,10 @@ export async function POST(request: Request) {
     const sessionId = (body.sessionId || "").trim().slice(0, 64);
     if (!sessionId) {
       return NextResponse.json({ ok: false, error: "Missing sessionId" }, { status: 400 });
+    }
+
+    if (["localhost", "127.0.0.1", "::1"].includes(host) || (body.path || "").startsWith("/admin")) {
+      return NextResponse.json({ ok: true, ignored: true });
     }
 
     const record: AnalyticsEventRecord = {

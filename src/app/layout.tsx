@@ -1,25 +1,33 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Sans_Arabic } from "next/font/google";
 import "./globals.css";
 import { portfolioData } from "@/data/portfolio";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { AnalyticsTracker } from "@/components/analytics/AnalyticsTracker";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const plexSans = IBM_Plex_Sans({
+  variable: "--font-plex-sans",
   subsets: ["latin"],
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const plexSansArabic = IBM_Plex_Sans_Arabic({
+  variable: "--font-plex-sans-arabic",
+  subsets: ["arabic"],
+  weight: "400",
+  display: "swap",
+});
+
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
   subsets: ["latin"],
+  weight: "400",
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#09090b",
-  colorScheme: "dark",
+  themeColor: "#F3F3EF",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
 };
@@ -79,9 +87,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} dark`}
+      className={`${plexSans.variable} ${plexSansArabic.variable} ${plexMono.variable}`}
     >
-      <body className="min-h-screen bg-[#09090B] text-[#F4F1EA] antialiased">
+      <body className="min-h-screen bg-[#F3F3EF] text-[#0B0C0D] antialiased">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-[6px] focus:bg-[#3B82F6] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"

@@ -1,6 +1,6 @@
 import { PortfolioData, ProjectItem } from "@/data/portfolio";
 
-export type AccentPreset = "electric-blue" | "acid-green" | "amber" | "monochrome";
+export type AccentPreset = "orange";
 
 export interface ManagedProject extends ProjectItem {
   visible: boolean;
