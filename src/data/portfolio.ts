@@ -92,8 +92,8 @@ export const portfolioData: PortfolioData = {
   heroSupporting: "",
   // Add your direct contact email when ready (e.g. "hello@zyadnasr.dev").
   email: null,
-  // Add a path to a real PDF in /public (e.g. "/zyad-nasr-resume.pdf") to enable the download button.
-  resumeUrl: null,
+  // Public resume asset used by the Hero and About sections.
+  resumeUrl: "/zyad-nasr-resume.pdf",
   // Add a portrait image path in /public (e.g. "/images/zyad.jpg") to replace the abstract profile visual.
   portraitUrl: null,
   availability: {
