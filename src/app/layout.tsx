@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Caveat, IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_San
 import "./globals.css";
 import { portfolioData } from "@/data/portfolio";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
+import { Analytics } from "@vercel/analytics/react";
 
 const plexSans = IBM_Plex_Sans({
   variable: "--font-plex-sans",
@@ -120,6 +121,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
+        <Analytics />
       </body>
     </html>
   );
