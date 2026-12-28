@@ -32,7 +32,7 @@ function FeaturedProject({ project, cropPromo = false }: { project: ProjectItem;
   return (
     <article className="border-t border-[#0B0C0D]/15 py-12 sm:py-16 lg:py-20">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-baseline sm:justify-between"><h2 className="text-4xl tracking-[-0.04em] text-[#0B0C0D] sm:text-6xl">{project.name}</h2><p className="font-mono text-xs text-[#0B0C0D]/60">{project.role}</p></div>
-      {image && <div className="relative mt-8 aspect-[16/8] w-full overflow-hidden bg-[#0B0C0D] sm:mt-10"><Image src={image} alt={`${project.name} project screenshot`} fill loading="eager" sizes="(max-width: 1024px) 100vw, 1200px" className={`object-cover ${cropPromo ? "object-bottom" : "object-top"}`} /></div>}
+      {image && <div className="relative mt-8 aspect-[16/8] w-full overflow-hidden bg-[#0B0C0D] sm:mt-10"><Image src={image} alt={`${project.name} project screenshot`} fill preload={project.id === "luna"} loading={project.id === "luna" ? "eager" : "lazy"} sizes="(max-width: 1024px) 100vw, 1200px" className={`object-cover ${cropPromo ? "object-bottom" : "object-top"}`} /></div>}
       <div className="mt-8"><ProjectDetails project={project} /><div className="mt-6"><ProjectLinks project={project} /></div></div>
     </article>
   );
@@ -43,7 +43,7 @@ function MediumProject({ project }: { project: ProjectItem }) {
   return (
     <article className="border-t border-[#0B0C0D]/15 py-12 sm:py-16">
       <div className="grid gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-start lg:gap-14">
-        {image && <div className="relative aspect-[16/8] w-full overflow-hidden bg-[#0B0C0D]"><Image src={image} alt={`${project.name} project screenshot`} fill loading="eager" sizes="(max-width: 1024px) 100vw, 65vw" className="object-cover object-top" /></div>}
+        {image && <div className="relative aspect-[16/8] w-full overflow-hidden bg-[#0B0C0D]"><Image src={image} alt={`${project.name} project screenshot`} fill loading="lazy" sizes="(max-width: 1024px) 100vw, 65vw" className="object-cover object-top" /></div>}
         <div><h2 className="text-4xl tracking-[-0.04em] text-[#0B0C0D] sm:text-5xl">{project.name}</h2><p className="mt-2 font-mono text-xs text-[#0B0C0D]/60">{project.role}</p><div className="mt-8"><ProjectDetails project={project} /></div><div className="mt-6"><ProjectLinks project={project} /></div></div>
       </div>
     </article>
@@ -58,7 +58,7 @@ function OtherWork({ projects }: { projects: ProjectItem[] }) {
         {projects.map((project) => {
           const image = projectImage(project);
           return <article key={project.id} className="grid gap-5 py-6 md:grid-cols-[minmax(10rem,0.7fr)_minmax(0,1.5fr)_minmax(12rem,0.8fr)] md:items-start md:gap-8">
-            {image ? <div className="relative aspect-[16/8] w-full overflow-hidden bg-[#0B0C0D] md:row-span-2"><Image src={image} alt={`${project.name} project screenshot`} fill loading="eager" sizes="(max-width: 768px) 100vw, 20vw" className="object-cover object-top" /></div> : <div className="font-mono text-xs uppercase tracking-[0.1em] text-[#B8431F]">Repository</div>}
+            {image ? <div className="relative aspect-[16/8] w-full overflow-hidden bg-[#0B0C0D] md:row-span-2"><Image src={image} alt={`${project.name} project screenshot`} fill loading="lazy" sizes="(max-width: 768px) 100vw, 20vw" className="object-cover object-top" /></div> : <div className="font-mono text-xs uppercase tracking-[0.1em] text-[#B8431F]">Repository</div>}
             <div><h3 className="text-2xl tracking-[-0.03em] text-[#0B0C0D]">{project.name}</h3><p className="mt-2 text-sm leading-relaxed text-[#0B0C0D]/70">{project.description}</p></div>
             <div className="md:text-right"><p className="font-mono text-xs leading-relaxed text-[#0B0C0D]/60">{project.stack.join(" · ")}</p><div className="mt-4 md:flex md:justify-end"><ProjectLinks project={project} /></div></div>
           </article>;

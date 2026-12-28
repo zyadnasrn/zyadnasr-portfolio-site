@@ -30,6 +30,15 @@ export interface SocialLink {
   handle: string;
 }
 
+export interface FreelanceExperienceItem {
+  id: string;
+  title: string;
+  platform: string;
+  period: string;
+  description: string;
+  technologies: string[];
+}
+
 export interface PortfolioData {
   name: string;
   monogram: string;
@@ -132,7 +141,7 @@ export const portfolioData: PortfolioData = {
         "Deployed production web app with server-verified RBAC permissions, automated test coverage, and structured document generation.",
       liveUrl: "https://luna-hazel-ten.vercel.app",
       sourceUrl: "https://github.com/zyadnasr/Luna",
-      image: "/images/projects/luna.png",
+      image: "/images/projects/luna.webp",
       visualType: "architecture",
     },
     {
@@ -155,7 +164,7 @@ export const portfolioData: PortfolioData = {
         "Unified REST backend serving both web and mobile clients with Zod request validation and automated server tests.",
       liveUrl: "https://choco-delight-web.vercel.app",
       sourceUrl: "https://github.com/zyadnasr/Choco-Delight",
-      image: "/images/projects/choco-delight.png",
+      image: "/images/projects/choco-delight.webp",
       visualType: "topology",
     },
     {
@@ -176,7 +185,7 @@ export const portfolioData: PortfolioData = {
         "Zero-backend static build structured for fast edge delivery, accessible primitives, and clean Open Graph metadata.",
       liveUrl: "https://zyadnasr.github.io/RockGate-preview/",
       sourceUrl: "https://github.com/zyadnasr/RockGate-preview",
-      image: "/images/projects/rock-gate.png",
+      image: "/images/projects/rock-gate.webp",
       visualType: "editorial",
     },
     {
@@ -197,9 +206,9 @@ export const portfolioData: PortfolioData = {
       ],
       outcome:
         "Choreographed scroll-driven interface pairing kinetic typography with AI-assisted interactive flows.",
-      liveUrl: null,
+      liveUrl: "https://zyadnasr.github.io/NEXUS/",
       sourceUrl: "https://github.com/zyadnasr/NEXUS",
-      image: null,
+      image: "/images/projects/nexus.webp",
       visualType: "motion",
     },
     {
@@ -221,7 +230,7 @@ export const portfolioData: PortfolioData = {
         "Responsive product storefront backed by a custom Express server and modular client routing.",
       liveUrl: "https://zyadnasr.github.io/DIDA/",
       sourceUrl: "https://github.com/zyadnasr/DIDA",
-      image: "/images/projects/dida.png",
+      image: "/images/projects/dida.webp",
       visualType: "grid",
     },
   ],
@@ -417,3 +426,33 @@ export const portfolioData: PortfolioData = {
     },
   ],
 };
+
+export const freelanceExperience: FreelanceExperienceItem[] = [
+  {
+    id: "upwork-full-stack",
+    title: "Full-Stack Developer",
+    platform: "Freelance · Upwork",
+    period: "1 year",
+    description:
+      "Delivered full-stack web applications for freelance clients, taking features from requirements through implementation, integration, and handoff.",
+    technologies: ["TypeScript", "React", "Next.js", "Node.js", "REST APIs"],
+  },
+  {
+    id: "freelancer-frontend",
+    title: "Frontend Developer",
+    platform: "Freelance · Freelancer",
+    period: "Project-based",
+    description:
+      "Built responsive frontend interfaces from client requirements, focusing on clear UI structure, reusable components, and reliable responsive behavior.",
+    technologies: ["React", "JavaScript", "Tailwind CSS", "Responsive UI"],
+  },
+  {
+    id: "odoo-erp",
+    title: "Odoo ERP Developer",
+    platform: "Freelance · Client referral via Facebook",
+    period: "One-time project",
+    description:
+      "Worked on an Odoo ERP project, adapting business workflows and frontend-facing views to the client’s operational needs.",
+    technologies: ["Odoo", "Python", "ERP Workflows", "XML Views"],
+  },
+];

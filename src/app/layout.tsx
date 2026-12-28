@@ -1,9 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Bricolage_Grotesque, Caveat, IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Sans_Arabic } from "next/font/google";
 import "./globals.css";
 import { portfolioData } from "@/data/portfolio";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
-import { AnalyticsTracker } from "@/components/analytics/AnalyticsTracker";
 
 const plexSans = IBM_Plex_Sans({
   variable: "--font-plex-sans",
@@ -20,6 +19,20 @@ const plexSansArabic = IBM_Plex_Sans_Arabic({
 
 const plexMono = IBM_Plex_Mono({
   variable: "--font-plex-mono",
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+});
+
+const heroDisplay = Bricolage_Grotesque({
+  variable: "--font-hero-display",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
+
+const heroScript = Caveat({
+  variable: "--font-hero-script",
   subsets: ["latin"],
   weight: "400",
   display: "swap",
@@ -47,6 +60,10 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: portfolioData.name, url: "https://github.com/zyadnasr" }],
   creator: portfolioData.name,
+  icons: {
+    icon: "/favicon.png",
+    apple: "/favicon.png",
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -87,7 +104,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plexSans.variable} ${plexSansArabic.variable} ${plexMono.variable}`}
+      suppressHydrationWarning
+      data-scroll-behavior="smooth"
+      className={`${plexSans.variable} ${plexSansArabic.variable} ${plexMono.variable} ${heroDisplay.variable} ${heroScript.variable}`}
     >
       <body className="min-h-screen bg-[#F3F3EF] text-[#0B0C0D] antialiased">
         <a
@@ -101,7 +120,6 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
-        <AnalyticsTracker />
       </body>
     </html>
   );
