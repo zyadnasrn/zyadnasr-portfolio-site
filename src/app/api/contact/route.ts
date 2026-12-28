@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSiteConfig, recordInquiry } from "@/lib/db";
-import { checkRateLimit, getClientIp } from "@/lib/security";
+import { assertSameOrigin, checkRateLimit, getClientIp, readJsonBody } from "@/lib/security";
 
 interface ContactPayload {
   name?: string;
@@ -16,6 +16,9 @@ interface ContactPayload {
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(request: Request) {
+  if (!assertSameOrigin(request)) {
+    return NextResponse.json({ ok: false, error: "Forbidden origin." }, { status: 403 });
+  }
   const ip = getClientIp(request);
   const limit = checkRateLimit(`contact:${ip}`, 5, 10 * 60 * 1000);
   if (!limit.allowed) {
@@ -26,17 +29,17 @@ export async function POST(request: Request) {
   }
 
   try {
-    const body = (await request.json()) as ContactPayload;
+    const body = await readJsonBody<ContactPayload>(request, 16 * 1024);
 
     // Honeypot check: silently accept bot submissions without processing
     if (body.company && body.company.trim().length > 0) {
       return NextResponse.json({ ok: true, delivery: "filtered" });
     }
 
-    const name = (body.name ?? "").trim();
-    const email = (body.email ?? "").trim();
-    const subject = (body.subject ?? "").trim();
-    const message = (body.message ?? "").trim();
+    const name = (body.name ?? "").trim().slice(0, 100);
+    const email = (body.email ?? "").trim().slice(0, 254);
+    const subject = (body.subject ?? "").trim().slice(0, 200);
+    const message = (body.message ?? "").trim().slice(0, 5000);
 
     const errors: Record<string, string> = {};
     if (name.length < 2) {
@@ -61,9 +64,9 @@ export async function POST(request: Request) {
       email,
       subject: subject || null,
       message,
-      platform: body.platform ?? null,
-      utmCampaign: body.utmCampaign ?? null,
-      fbclid: body.fbclid ?? null,
+      platform: typeof body.platform === "string" ? body.platform.trim().slice(0, 50) : null,
+      utmCampaign: typeof body.utmCampaign === "string" ? body.utmCampaign.trim().slice(0, 150) : null,
+      fbclid: typeof body.fbclid === "string" ? body.fbclid.trim().slice(0, 150) : null,
     });
 
     const config = await getSiteConfig(false);

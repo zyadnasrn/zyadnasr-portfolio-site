@@ -10,16 +10,21 @@ import {
   getClientIp,
   hashIp,
   isSafeUrl,
+  getSessionFromRequest,
+  readJsonBody,
 } from "@/lib/security";
 import { ManagedProject } from "@/lib/site-types";
 
 export async function POST(request: Request) {
+  if (!getSessionFromRequest(request)) {
+    return NextResponse.json({ ok: false, error: "Unauthorized." }, { status: 401 });
+  }
   if (!assertSameOrigin(request)) {
     return NextResponse.json({ ok: false, error: "Forbidden origin" }, { status: 403 });
   }
 
   try {
-    const body = (await request.json()) as Partial<ManagedProject>;
+    const body = await readJsonBody<Partial<ManagedProject>>(request, 128 * 1024);
     if (!body.name || !body.description || !body.category) {
       return NextResponse.json(
         { ok: false, error: "Name, category, and description are required." },
@@ -50,7 +55,9 @@ export async function POST(request: Request) {
       category: body.category.trim(),
       description: body.description.trim(),
       role: (body.role || "Full-Stack Developer").trim(),
-      stack: Array.isArray(body.stack) ? body.stack.filter(Boolean) : [],
+      stack: Array.isArray(body.stack)
+        ? body.stack.filter((item): item is string => typeof item === "string").map((item) => item.trim()).filter(Boolean).slice(0, 30)
+        : [],
       outcome: (body.outcome || "").trim(),
       liveUrl: body.liveUrl?.trim() || null,
       sourceUrl: body.sourceUrl?.trim() || null,
@@ -81,12 +88,15 @@ export async function POST(request: Request) {
 }
 
 export async function DELETE(request: Request) {
+  if (!getSessionFromRequest(request)) {
+    return NextResponse.json({ ok: false, error: "Unauthorized." }, { status: 401 });
+  }
   if (!assertSameOrigin(request)) {
     return NextResponse.json({ ok: false, error: "Forbidden origin" }, { status: 403 });
   }
 
   try {
-    const { id } = (await request.json()) as { id?: string };
+    const { id } = await readJsonBody<{ id?: string }>(request, 8 * 1024);
     if (!id) {
       return NextResponse.json({ ok: false, error: "Project id required" }, { status: 400 });
     }

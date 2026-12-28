@@ -6,16 +6,25 @@ import {
   getClientIp,
   hashIp,
   isSafeUrl,
+  getSessionFromRequest,
+  readJsonBody,
 } from "@/lib/security";
 import { SiteConfig } from "@/lib/site-types";
 
 export async function PUT(request: Request) {
+  if (!getSessionFromRequest(request)) {
+    return NextResponse.json({ ok: false, error: "Unauthorized." }, { status: 401 });
+  }
   if (!assertSameOrigin(request)) {
     return NextResponse.json({ ok: false, error: "Forbidden origin" }, { status: 403 });
   }
 
   try {
-    const patch = (await request.json()) as Partial<Omit<SiteConfig, "projects">>;
+    const patch = await readJsonBody<Partial<Omit<SiteConfig, "projects">>>(request, 64 * 1024);
+
+    if (patch.metaPixelId !== undefined && patch.metaPixelId !== null && !/^\d{5,20}$/.test(patch.metaPixelId)) {
+      return NextResponse.json({ ok: false, error: "Meta Pixel ID must contain 5-20 digits." }, { status: 400 });
+    }
 
     if (patch.accentColor !== undefined && !/^#[0-9a-f]{6}$/i.test(patch.accentColor)) {
       return NextResponse.json(

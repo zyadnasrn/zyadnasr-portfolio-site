@@ -6,6 +6,7 @@ import {
   createSessionToken,
   getClientIp,
   hashIp,
+  readJsonBody,
   SESSION_COOKIE_NAME,
   verifyAdminCredentials,
 } from "@/lib/security";
@@ -48,7 +49,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const body = (await request.json()) as LoginPayload;
+    const body = await readJsonBody<LoginPayload>(request, 8 * 1024);
     const username = (body.username ?? "").trim();
     const password = body.password ?? "";
     const pin = body.pin ?? "";
@@ -82,7 +83,7 @@ export async function POST(request: Request) {
     response.cookies.set(SESSION_COOKIE_NAME, token, {
       httpOnly: true,
       sameSite: "strict",
-      secure: isHttps,
+      secure: process.env.NODE_ENV === "production" || isHttps,
       path: "/",
       maxAge: 60 * 60 * 12,
     });

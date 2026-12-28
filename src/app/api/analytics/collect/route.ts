@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { recordAnalyticsEvent } from "@/lib/db";
-import { checkRateLimit, getClientIp, hashIp } from "@/lib/security";
+import { checkRateLimit, getClientIp, hashIp, readJsonBody } from "@/lib/security";
 import { AnalyticsEventRecord } from "@/lib/site-types";
 
 interface CollectPayload {
@@ -80,7 +80,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const body = (await request.json()) as CollectPayload;
+    const body = await readJsonBody<CollectPayload>(request, 32 * 1024);
     const eventType = body.eventType;
     if (
       !eventType ||

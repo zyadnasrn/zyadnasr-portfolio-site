@@ -1,17 +1,20 @@
 import { NextResponse } from "next/server";
 import { recordAuditLog, updateInquiryStatus } from "@/lib/db";
-import { assertSameOrigin, getClientIp, hashIp } from "@/lib/security";
+import { assertSameOrigin, getClientIp, getSessionFromRequest, hashIp, readJsonBody } from "@/lib/security";
 
 export async function PATCH(request: Request) {
+  if (!getSessionFromRequest(request)) {
+    return NextResponse.json({ ok: false, error: "Unauthorized." }, { status: 401 });
+  }
   if (!assertSameOrigin(request)) {
     return NextResponse.json({ ok: false, error: "Forbidden origin" }, { status: 403 });
   }
 
   try {
-    const { id, status } = (await request.json()) as {
+    const { id, status } = await readJsonBody<{
       id?: string;
       status?: "new" | "read" | "archived";
-    };
+    }>(request, 8 * 1024);
 
     if (!id || !status || !["new", "read", "archived"].includes(status)) {
       return NextResponse.json({ ok: false, error: "Invalid inquiry update" }, { status: 400 });

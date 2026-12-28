@@ -2,6 +2,7 @@ import { createHmac, scryptSync, timingSafeEqual } from "node:crypto";
 
 export const SESSION_COOKIE_NAME = "zyad_admin_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 12; // 12 hours
+const MAX_JSON_BODY_BYTES = 256 * 1024;
 
 interface SessionPayload {
   sub: string;
@@ -11,16 +12,22 @@ interface SessionPayload {
 
 function getSessionSecret(): string {
   const configured = process.env.ADMIN_SESSION_SECRET;
-  if (configured && configured.length >= 16) {
+  if (configured && configured.length >= 32) {
     return configured;
   }
-  // Deterministic fallback derived from ADMIN_PASSWORD or local dev seed
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("ADMIN_SESSION_SECRET must be at least 32 characters in production");
+  }
+  // Development-only fallback. Production must always use an independent secret.
   const base = process.env.ADMIN_PASSWORD || "zyad-portfolio-local-dev-secret-change-in-prod";
   return createHmac("sha256", "zyad-session-key-derivation").update(base).digest("hex");
 }
 
 export function isAdminAuthConfigured(): boolean {
-  return Boolean(process.env.ADMIN_PASSWORD || process.env.ADMIN_PASSWORD_HASH);
+  return Boolean(
+    process.env.ADMIN_PASSWORD_HASH?.trim() ||
+      (process.env.NODE_ENV !== "production" && process.env.ADMIN_PASSWORD?.trim())
+  );
 }
 
 export function safeEqualString(a: string, b: string): boolean {
@@ -64,7 +71,7 @@ export function verifyAdminCredentials(
   }
 
   const expectedPassword = process.env.ADMIN_PASSWORD;
-  if (expectedPassword) {
+  if (expectedPassword && process.env.NODE_ENV !== "production") {
     return safeEqualString(password, expectedPassword);
   }
 
@@ -116,6 +123,24 @@ export function verifySessionToken(token: string | undefined): SessionPayload | 
   } catch {
     return null;
   }
+}
+
+export function getSessionFromRequest(request: Request): SessionPayload | null {
+  const cookieHeader = request.headers.get("cookie") || "";
+  const token = cookieHeader
+    .split(";")
+    .map((part) => part.trim())
+    .find((part) => part.startsWith(`${SESSION_COOKIE_NAME}=`))
+    ?.slice(SESSION_COOKIE_NAME.length + 1);
+  return verifySessionToken(token);
+}
+
+export async function readJsonBody<T>(request: Request, maxBytes = MAX_JSON_BODY_BYTES): Promise<T> {
+  const contentLength = Number(request.headers.get("content-length") || 0);
+  if (contentLength > maxBytes) throw new Error("Request body too large");
+  const raw = await request.text();
+  if (Buffer.byteLength(raw, "utf8") > maxBytes) throw new Error("Request body too large");
+  return JSON.parse(raw) as T;
 }
 
 // ============================================================================
