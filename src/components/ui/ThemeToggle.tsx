@@ -81,7 +81,7 @@ export function ThemeToggle() {
       disabled={isTransitioning}
       data-transitioning={isTransitioning ? "true" : undefined}
       aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-      className="theme-toggle inline-flex h-9 w-9 items-center justify-center rounded-full text-[#0B0C0D] transition-colors hover:text-[#B8431F]"
+      className="theme-toggle inline-flex h-9 w-9 items-center justify-center rounded-full text-[#0B0C0D] transition-colors hover:text-[var(--accent)]"
     >
       <span key={theme} className="theme-toggle__icon" aria-hidden="true">
         {theme === "dark" ? <Sun size={16} weight="bold" /> : <Moon size={16} weight="bold" />}

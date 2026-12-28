@@ -61,7 +61,7 @@ export async function GitHubActivity() {
             <p className="section-eyebrow">Open source activity</p>
             <h2 id="activity-heading" className="section-title section-title--compact mt-4">{activity.total} contributions in the last year.</h2>
           </div>
-          <Link href="https://github.com/zyadnasr" target="_blank" rel="noopener noreferrer" className="text-sm text-[#0B0C0D] underline decoration-[#0B0C0D]/35 underline-offset-4 transition-colors hover:text-[#B8431F]">
+          <Link href="https://github.com/zyadnasr" target="_blank" rel="noopener noreferrer" className="text-sm text-[#0B0C0D] underline decoration-[#0B0C0D]/35 underline-offset-4 transition-colors hover:text-[var(--accent)]">
             GitHub / @zyadnasr ↗
           </Link>
         </div>

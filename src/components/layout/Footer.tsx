@@ -92,7 +92,7 @@ export function Footer({ config }: { config?: SiteConfig }) {
               href={social.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs text-[#0B0C0D]/70 transition-colors hover:text-[#B8431F]"
+              className="text-xs text-[#0B0C0D]/70 transition-colors hover:text-[var(--accent)]"
             >
               {social.label}
             </a>
@@ -104,7 +104,7 @@ export function Footer({ config }: { config?: SiteConfig }) {
             type="button"
             onClick={scrollToTop}
             aria-label="Back to top"
-            className="inline-flex items-center gap-1.5 font-mono text-xs text-[#B8431F] underline decoration-[#B8431F]/40 underline-offset-4 transition-colors hover:text-[#0B0C0D]"
+            className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--accent)] underline decoration-[var(--accent)]/40 underline-offset-4 transition-colors hover:text-[#0B0C0D]"
           >
             <span>Top</span>
             <ArrowUp size={13} />

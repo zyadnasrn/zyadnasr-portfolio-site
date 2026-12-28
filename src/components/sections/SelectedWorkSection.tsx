@@ -14,7 +14,7 @@ export function SelectedWorkSection({ config }: { config?: SiteConfig }) {
           <div>
             <h2 id="work-heading" className="section-title max-w-xl">Selected work</h2>
           </div>
-          <Link href="/projects" className="text-sm text-[#0B0C0D] underline decoration-[#0B0C0D]/35 underline-offset-4 hover:text-[#B8431F]">View all projects</Link>
+          <Link href="/projects" className="text-sm text-[#0B0C0D] underline decoration-[#0B0C0D]/35 underline-offset-4 hover:text-[var(--accent)]">View all projects</Link>
         </div>
         <StackedProjects projects={projects} />
       </div>

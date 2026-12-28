@@ -133,7 +133,7 @@ export function Navbar({ config }: { config?: SiteConfig }) {
                   className={`rounded-full px-3 py-1.5 text-sm transition-colors ${
                     isActive
                       ? "bg-[#0B0C0D] font-medium text-[#F3F3EF]"
-                      : "text-[#0B0C0D]/65 hover:text-[#B8431F]"
+                      : "text-[#0B0C0D]/65 hover:text-[var(--accent)]"
                   }`}
                 >
                   {link.label}
@@ -189,7 +189,7 @@ export function Navbar({ config }: { config?: SiteConfig }) {
                     className="flex items-center justify-between border-b border-[#0B0C0D]/15 pb-4 text-2xl font-medium tracking-tight text-[#0B0C0D]"
                   >
                     <span>{link.label}</span>
-                    <ArrowUpRight size={20} className="text-[#B8431F]" />
+                    <ArrowUpRight size={20} className="text-[var(--accent)]" />
                   </Link>
                 </li>
               ))}
@@ -199,7 +199,7 @@ export function Navbar({ config }: { config?: SiteConfig }) {
               <Link
                 href={ctaHref}
                 onClick={() => setMobileOpen(false)}
-                className="flex w-full items-center justify-center gap-2 text-sm font-semibold text-[#B8431F] underline decoration-[#B8431F]/40 underline-offset-4 transition-colors hover:text-[#0B0C0D]"
+                className="flex w-full items-center justify-center gap-2 text-sm font-semibold text-[var(--accent)] underline decoration-[var(--accent)]/40 underline-offset-4 transition-colors hover:text-[#0B0C0D]"
               >
                 <span>{ctaLabel}</span>
                 <ArrowUpRight size={16} weight="bold" />

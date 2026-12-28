@@ -17,6 +17,13 @@ export async function PUT(request: Request) {
   try {
     const patch = (await request.json()) as Partial<Omit<SiteConfig, "projects">>;
 
+    if (patch.accentColor !== undefined && !/^#[0-9a-f]{6}$/i.test(patch.accentColor)) {
+      return NextResponse.json(
+        { ok: false, error: "Accent color must be a 6-digit hex value." },
+        { status: 400 }
+      );
+    }
+
     // Validate URL fields against XSS protocols
     const urlsToCheck = [
       patch.resumeUrl,

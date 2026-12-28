@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
 import { getSiteConfig } from "@/lib/db";
-import { AccentPreset } from "@/lib/site-types";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { HeroSection } from "@/components/sections/HeroSection";
@@ -14,17 +13,13 @@ import { AnalyticsTracker } from "@/components/analytics/AnalyticsTracker";
 
 export const dynamic = "force-dynamic";
 
-const ACCENT_MAP: Record<AccentPreset, { accent: string; bright: string }> = {
-  orange: { accent: "#b8431f", bright: "#b8431f" },
-};
-
 export default async function HomePage() {
   const config = await getSiteConfig(false);
-  const palette = ACCENT_MAP.orange;
 
   const themeVars = {
-    "--accent": palette.accent,
-    "--accent-bright": palette.bright,
+    "--accent": config.accentColor,
+    "--accent-bright": config.accentColor,
+    "--accent-subtle": `color-mix(in srgb, ${config.accentColor} 10%, transparent)`,
   } as CSSProperties;
 
   return (

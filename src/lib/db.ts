@@ -18,6 +18,13 @@ const PROJECTS_FILE = path.join(DATA_DIR, "projects.json");
 const ANALYTICS_FILE = path.join(DATA_DIR, "analytics.ndjson");
 const INQUIRIES_FILE = path.join(DATA_DIR, "inquiries.ndjson");
 const AUDIT_FILE = path.join(DATA_DIR, "audit.ndjson");
+const DEFAULT_ACCENT_COLOR = "#b8431f";
+
+function normalizeAccentColor(value: unknown): string {
+  return typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value)
+    ? value
+    : DEFAULT_ACCENT_COLOR;
+}
 
 export function getDefaultSiteConfig(): SiteConfig {
   return {
@@ -40,6 +47,7 @@ export function getDefaultSiteConfig(): SiteConfig {
       contact: true,
     },
     accentPreset: "orange",
+    accentColor: DEFAULT_ACCENT_COLOR,
     metaPixelId: null,
     projects: portfolioData.projects.map((p, index) => ({
       ...p,
@@ -116,6 +124,7 @@ export async function getSiteConfig(includeHiddenProjects = false): Promise<Site
       heroHeadline: defaults.heroHeadline,
       heroSupporting: defaults.heroSupporting,
       accentPreset: "orange",
+      accentColor: normalizeAccentColor(storedSettings.accentColor),
       buttons: { ...defaults.buttons, ...(storedSettings.buttons ?? {}) },
       sections: { ...defaults.sections, ...(storedSettings.sections ?? {}), philosophy: false, process: false },
       availability: { ...defaults.availability, ...(storedSettings.availability ?? {}) },
@@ -137,6 +146,7 @@ export async function getSiteConfig(includeHiddenProjects = false): Promise<Site
     heroHeadline: defaults.heroHeadline,
     heroSupporting: defaults.heroSupporting,
     accentPreset: "orange",
+    accentColor: normalizeAccentColor(storedSettings.accentColor),
     buttons: { ...defaults.buttons, ...(storedSettings.buttons ?? {}) },
     sections: { ...defaults.sections, ...(storedSettings.sections ?? {}), philosophy: false, process: false },
     availability: { ...defaults.availability, ...(storedSettings.availability ?? {}) },

@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { getSiteConfig } from "@/lib/db";
 import { Navbar } from "@/components/layout/Navbar";
@@ -15,9 +16,14 @@ export const metadata: Metadata = {
 
 export default async function ProjectsPage() {
   const config = await getSiteConfig(false);
+  const themeVars = {
+    "--accent": config.accentColor,
+    "--accent-bright": config.accentColor,
+    "--accent-subtle": `color-mix(in srgb, ${config.accentColor} 10%, transparent)`,
+  } as CSSProperties;
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F3F3EF] text-[#0B0C0D]">
+    <div style={themeVars} className="flex min-h-screen flex-col bg-[#F3F3EF] text-[#0B0C0D]">
       <Navbar config={config} />
       <main id="main-content" className="flex-1">
         <ProjectsArchiveClient config={config} />

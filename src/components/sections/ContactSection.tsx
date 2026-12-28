@@ -70,8 +70,8 @@ export function ContactSection({ config }: { config?: SiteConfig }) {
           <h2 id="contact-heading" className="section-title mt-4 max-w-md">Have a project or role in mind?</h2>
           <p className="mt-5 max-w-md text-base leading-relaxed text-[#0B0C0D]/70">Send a short note and I’ll get back to you.</p>
           <div className="mt-8 flex flex-col items-start gap-3 text-sm">
-            {data.email && <a href={`mailto:${data.email}`} className="text-[#B8431F] underline decoration-[#B8431F]/40 underline-offset-4 hover:text-[#0B0C0D]">{data.email}</a>}
-            <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[#0B0C0D] underline decoration-[#0B0C0D]/35 underline-offset-4 hover:text-[#B8431F]">GitHub <ArrowUpRight size={14} /></a>
+            {data.email && <a href={`mailto:${data.email}`} className="text-[var(--accent)] underline decoration-[var(--accent)]/40 underline-offset-4 hover:text-[#0B0C0D]">{data.email}</a>}
+            <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[#0B0C0D] underline decoration-[#0B0C0D]/35 underline-offset-4 hover:text-[var(--accent)]">GitHub <ArrowUpRight size={14} /></a>
           </div>
           <p className="contact-side-note" aria-hidden="true">Ideas<br />to life <span>☺</span></p>
         </div>
@@ -83,18 +83,18 @@ export function ContactSection({ config }: { config?: SiteConfig }) {
             <div>
               <label htmlFor="contact-name" className="contact-field-label text-sm">Name <span>*</span></label>
               <input id="contact-name" value={name} onChange={(event) => setName(event.target.value)} required placeholder="Your name" className={inputClass} aria-invalid={Boolean(fieldErrors.name)} />
-              {fieldErrors.name && <p className="mt-2 text-xs text-[#B8431F]">{fieldErrors.name}</p>}
+              {fieldErrors.name && <p className="mt-2 text-xs text-[var(--accent)]">{fieldErrors.name}</p>}
             </div>
             <div>
               <label htmlFor="contact-email" className="contact-field-label text-sm">Email <span>*</span></label>
               <input id="contact-email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} required placeholder="you@example.com" className={inputClass} aria-invalid={Boolean(fieldErrors.email)} />
-              {fieldErrors.email && <p className="mt-2 text-xs text-[#B8431F]">{fieldErrors.email}</p>}
+              {fieldErrors.email && <p className="mt-2 text-xs text-[var(--accent)]">{fieldErrors.email}</p>}
             </div>
           </div>
           <div className="mt-6"><label htmlFor="contact-subject" className="contact-field-label text-sm">Subject</label><input id="contact-subject" value={subject} onChange={(event) => setSubject(event.target.value)} placeholder="Project, role, or collaboration" className={inputClass} /></div>
-          <div className="mt-6"><label htmlFor="contact-message" className="contact-field-label text-sm">Message <span>*</span></label><textarea id="contact-message" rows={5} value={message} onChange={(event) => setMessage(event.target.value)} required placeholder="Tell me what you’re working on..." className={`${inputClass} resize-y`} aria-invalid={Boolean(fieldErrors.message)} />{fieldErrors.message && <p className="mt-2 text-xs text-[#B8431F]">{fieldErrors.message}</p>}</div>
+          <div className="mt-6"><label htmlFor="contact-message" className="contact-field-label text-sm">Message <span>*</span></label><textarea id="contact-message" rows={5} value={message} onChange={(event) => setMessage(event.target.value)} required placeholder="Tell me what you’re working on..." className={`${inputClass} resize-y`} aria-invalid={Boolean(fieldErrors.message)} />{fieldErrors.message && <p className="mt-2 text-xs text-[var(--accent)]">{fieldErrors.message}</p>}</div>
           <div className="mt-8 flex flex-wrap items-center gap-5">
-            <button type="submit" disabled={status === "submitting"} aria-busy={status === "submitting"} className="inline-flex items-center bg-[#9F3518] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#7F2A13] focus:border-[#9F3518] focus:outline-none focus:ring-2 focus:ring-[#9F3518]/25 focus-visible:outline-none disabled:cursor-wait disabled:opacity-70">
+            <button type="submit" disabled={status === "submitting"} aria-busy={status === "submitting"} className="inline-flex items-center bg-[var(--accent)] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[color-mix(in_srgb,var(--accent)_72%,black)] focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/25 focus-visible:outline-none disabled:cursor-wait disabled:opacity-70">
               {status === "submitting" ? "Sending…" : status === "success" ? "Message sent" : "Send message"}
             </button>
             {feedback && <p role={status === "error" ? "alert" : "status"} aria-live="polite" className={`text-sm ${status === "error" ? "text-red-700" : status === "success" ? "text-emerald-700" : "text-[#0B0C0D]/70"}`}>{feedback}</p>}

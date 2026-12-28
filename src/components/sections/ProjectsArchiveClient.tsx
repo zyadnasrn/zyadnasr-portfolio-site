@@ -11,8 +11,8 @@ function projectImage(project: ProjectItem) {
 function ProjectLinks({ project }: { project: ProjectItem }) {
   return (
     <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-      {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#B8431F] underline decoration-[#B8431F]/40 underline-offset-4 hover:text-[#0B0C0D]">Live site <ArrowUpRight size={14} /></a>}
-      {project.sourceUrl && <a href={project.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#0B0C0D] underline decoration-[#0B0C0D]/30 underline-offset-4 hover:text-[#B8431F]">Source <ArrowUpRight size={14} /></a>}
+      {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[var(--accent)] underline decoration-[var(--accent)]/40 underline-offset-4 hover:text-[#0B0C0D]">Live site <ArrowUpRight size={14} /></a>}
+      {project.sourceUrl && <a href={project.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#0B0C0D] underline decoration-[#0B0C0D]/30 underline-offset-4 hover:text-[var(--accent)]">Source <ArrowUpRight size={14} /></a>}
     </div>
   );
 }
@@ -20,9 +20,9 @@ function ProjectLinks({ project }: { project: ProjectItem }) {
 function ProjectDetails({ project }: { project: ProjectItem }) {
   return (
     <div className="grid gap-7 border-t border-[#0B0C0D]/15 pt-7 md:grid-cols-[1.05fr_1fr_1.1fr] md:gap-10">
-      <div><p className="font-mono text-xs uppercase tracking-[0.1em] text-[#B8431F]">Description</p><p className="mt-3 text-base leading-relaxed text-[#0B0C0D]/75">{project.description}</p></div>
-      <div><p className="font-mono text-xs uppercase tracking-[0.1em] text-[#B8431F]">What I built</p><p className="mt-3 text-base leading-relaxed text-[#0B0C0D]/75">{project.outcome}</p></div>
-      <div><p className="font-mono text-xs uppercase tracking-[0.1em] text-[#B8431F]">Stack</p><p className="mt-3 text-sm leading-relaxed text-[#0B0C0D]/65">{project.stack.join(" · ")}</p></div>
+      <div><p className="font-mono text-xs uppercase tracking-[0.1em] text-[var(--accent)]">Description</p><p className="mt-3 text-base leading-relaxed text-[#0B0C0D]/75">{project.description}</p></div>
+      <div><p className="font-mono text-xs uppercase tracking-[0.1em] text-[var(--accent)]">What I built</p><p className="mt-3 text-base leading-relaxed text-[#0B0C0D]/75">{project.outcome}</p></div>
+      <div><p className="font-mono text-xs uppercase tracking-[0.1em] text-[var(--accent)]">Stack</p><p className="mt-3 text-sm leading-relaxed text-[#0B0C0D]/65">{project.stack.join(" · ")}</p></div>
     </div>
   );
 }
@@ -58,7 +58,7 @@ function OtherWork({ projects }: { projects: ProjectItem[] }) {
         {projects.map((project) => {
           const image = projectImage(project);
           return <article key={project.id} className="grid gap-5 py-6 md:grid-cols-[minmax(10rem,0.7fr)_minmax(0,1.5fr)_minmax(12rem,0.8fr)] md:items-start md:gap-8">
-            {image ? <div className="relative aspect-[16/8] w-full overflow-hidden bg-[#0B0C0D] md:row-span-2"><Image src={image} alt={`${project.name} project screenshot`} fill loading="lazy" sizes="(max-width: 768px) 100vw, 20vw" className="object-cover object-top" /></div> : <div className="font-mono text-xs uppercase tracking-[0.1em] text-[#B8431F]">Repository</div>}
+            {image ? <div className="relative aspect-[16/8] w-full overflow-hidden bg-[#0B0C0D] md:row-span-2"><Image src={image} alt={`${project.name} project screenshot`} fill loading="lazy" sizes="(max-width: 768px) 100vw, 20vw" className="object-cover object-top" /></div> : <div className="font-mono text-xs uppercase tracking-[0.1em] text-[var(--accent)]">Repository</div>}
             <div><h3 className="text-2xl tracking-[-0.03em] text-[#0B0C0D]">{project.name}</h3><p className="mt-2 text-sm leading-relaxed text-[#0B0C0D]/70">{project.description}</p></div>
             <div className="md:text-right"><p className="font-mono text-xs leading-relaxed text-[#0B0C0D]/60">{project.stack.join(" · ")}</p><div className="mt-4 md:flex md:justify-end"><ProjectLinks project={project} /></div></div>
           </article>;
@@ -79,6 +79,6 @@ export function ProjectsArchiveClient({ config }: { config?: SiteConfig }) {
   return <>
     <section aria-labelledby="projects-heading" className="border-b border-[#0B0C0D]/15 bg-[#F3F3EF] py-20 sm:py-28 lg:py-36"><div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12"><h1 id="projects-heading" className="text-5xl tracking-[-0.05em] text-[#0B0C0D] sm:text-7xl">Projects</h1><p className="mt-5 max-w-xl text-lg leading-relaxed text-[#0B0C0D]/70">Selected work across web apps, APIs, and mobile products.</p></div></section>
     <section aria-label="Project archive" className="bg-[#F3F3EF]"><div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">{luna && <FeaturedProject project={luna} cropPromo />}{chocoDelight && <FeaturedProject project={chocoDelight} />}{rockGate && <MediumProject project={rockGate} />}<OtherWork projects={otherProjects} /></div></section>
-    <section className="border-t border-[#0B0C0D]/15 bg-[#F3F3EF] py-12 sm:py-16"><div className="mx-auto max-w-7xl px-5 text-sm text-[#0B0C0D]/70 sm:px-8 lg:px-12">Have a project or role in mind? {email ? <a href={`mailto:${email}`} className="text-[#B8431F] underline decoration-[#B8431F]/40 underline-offset-4 hover:text-[#0B0C0D]">Email me</a> : <Link href="/#contact" className="text-[#B8431F] underline decoration-[#B8431F]/40 underline-offset-4 hover:text-[#0B0C0D]">Get in touch</Link>}.</div></section>
+    <section className="border-t border-[#0B0C0D]/15 bg-[#F3F3EF] py-12 sm:py-16"><div className="mx-auto max-w-7xl px-5 text-sm text-[#0B0C0D]/70 sm:px-8 lg:px-12">Have a project or role in mind? {email ? <a href={`mailto:${email}`} className="text-[var(--accent)] underline decoration-[var(--accent)]/40 underline-offset-4 hover:text-[#0B0C0D]">Email me</a> : <Link href="/#contact" className="text-[var(--accent)] underline decoration-[var(--accent)]/40 underline-offset-4 hover:text-[#0B0C0D]">Get in touch</Link>}.</div></section>
   </>;
 }

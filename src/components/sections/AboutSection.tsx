@@ -18,11 +18,11 @@ export function AboutSection({ config }: { config?: SiteConfig }) {
           </div>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
             {data.resumeUrl && (
-              <a href={data.resumeUrl} download className="inline-flex items-center gap-1.5 text-[#B8431F] underline decoration-[#B8431F]/40 underline-offset-4 hover:text-[#0B0C0D]">
+              <a href={data.resumeUrl} download className="inline-flex items-center gap-1.5 text-[var(--accent)] underline decoration-[var(--accent)]/40 underline-offset-4 hover:text-[#0B0C0D]">
                 CV <DownloadSimple size={14} />
               </a>
             )}
-            <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[#0B0C0D] underline decoration-[#0B0C0D]/35 underline-offset-4 hover:text-[#B8431F]">
+            <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[#0B0C0D] underline decoration-[#0B0C0D]/35 underline-offset-4 hover:text-[var(--accent)]">
               GitHub <ArrowUpRight size={14} />
             </a>
           </div>

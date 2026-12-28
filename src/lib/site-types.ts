@@ -30,6 +30,7 @@ export interface SiteConfig extends PortfolioData {
   buttons: SiteButtonsConfig;
   sections: SectionsVisibility;
   accentPreset: AccentPreset;
+  accentColor: string;
   metaPixelId: string | null;
   projects: ManagedProject[];
 }

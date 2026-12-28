@@ -47,11 +47,11 @@ export function ExperienceSection() {
         <div className="relative mx-auto mt-14 max-w-3xl md:mt-20">
           <div ref={railRef} aria-hidden="true" className="experience-rail absolute bottom-2 left-3 top-2 w-px bg-[#0B0C0D]/15 md:left-5">
             <motion.div
-              className="absolute inset-x-0 top-0 origin-top bg-[#B8431F]"
+              className="absolute inset-x-0 top-0 origin-top bg-[var(--accent)]"
               style={{ scaleY: prefersReducedMotion ? 1 : scrollYProgress }}
             />
             <motion.div
-              className="experience-guide absolute -left-[13px] top-0 z-10 flex h-7 w-7 items-center justify-center rounded-full border border-[#0B0C0D]/15 bg-[#F3F3EF] text-[#B8431F] shadow-[0_6px_16px_rgba(11,12,13,0.14)]"
+              className="experience-guide absolute -left-[13px] top-0 z-10 flex h-7 w-7 items-center justify-center rounded-full border border-[#0B0C0D]/15 bg-[#F3F3EF] text-[var(--accent)] shadow-[0_6px_16px_rgba(11,12,13,0.14)]"
               style={{ y: prefersReducedMotion ? 0 : guideY }}
             >
               <Cat size={17} weight="duotone" />
@@ -68,13 +68,13 @@ export function ExperienceSection() {
                       <h3 className="text-xl font-semibold tracking-[-0.025em] text-[#0B0C0D]">{item.title}</h3>
                       <p className="mt-1 text-sm text-[#0B0C0D]/60">{item.platform}</p>
                     </div>
-                    <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.08em] text-[#B8431F]">{item.period}</span>
+                    <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--accent)]">{item.period}</span>
                   </div>
                   <p className="mt-5 max-w-2xl text-sm leading-relaxed text-[#0B0C0D]/70">{item.description}</p>
                   <ul className="mt-5 flex flex-wrap gap-2" aria-label={`${item.title} technologies`}>
                     {item.technologies.map((technology) => (
                       <li key={technology} className="inline-flex items-center gap-1.5 rounded-full border border-[#0B0C0D]/12 bg-[#F3F3EF]/80 px-2.5 py-1 text-xs text-[#0B0C0D]/70">
-                        <Briefcase size={12} className="text-[#B8431F]" />
+                        <Briefcase size={12} className="text-[var(--accent)]" />
                         {technology}
                       </li>
                     ))}
