@@ -8,6 +8,8 @@ import { SelectedWorkSection } from "@/components/sections/SelectedWorkSection";
 import { CapabilitiesSection } from "@/components/sections/CapabilitiesSection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { ContactSection } from "@/components/sections/ContactSection";
+import { GitHubActivity } from "@/components/sections/GitHubActivity";
+import { ExperienceSection } from "@/components/sections/ExperienceSection";
 import { AnalyticsTracker } from "@/components/analytics/AnalyticsTracker";
 
 export const dynamic = "force-dynamic";
@@ -33,6 +35,8 @@ export default async function HomePage() {
       <Navbar config={config} />
       <main id="main-content" className="flex-1">
         <HeroSection config={config} />
+        <GitHubActivity />
+        <ExperienceSection />
         {config.sections.work && <SelectedWorkSection config={config} />}
         {config.sections.capabilities && <CapabilitiesSection />}
         {config.sections.about && <AboutSection config={config} />}
