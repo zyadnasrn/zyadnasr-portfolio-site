@@ -7,6 +7,35 @@ import Script from "next/script";
 const SESSION_KEY = "zyad_analytics_session";
 const ATTRIBUTION_KEY = "zyad_analytics_attribution";
 
+declare global {
+  interface Window {
+    fbq?: (...args: unknown[]) => void;
+  }
+}
+
+export function trackMetaEvent(eventName: string, parameters?: Record<string, unknown>) {
+  if (typeof window !== "undefined" && window.fbq) {
+    window.fbq("track", eventName, parameters ?? {});
+  }
+}
+
+export function trackInternalConversion(path: string) {
+  if (typeof window === "undefined") return;
+  const sessionId = getOrCreateSessionId();
+  const attr = getAttribution();
+  const width = window.innerWidth || 1;
+  const height = window.innerHeight || 1;
+  sendEvent({
+    eventType: "conversion",
+    sessionId,
+    path,
+    ...attr,
+    deviceType: detectDeviceType(width),
+    viewportW: width,
+    viewportH: height,
+  });
+}
+
 interface StoredAttribution {
   referrer: string | null;
   utmSource: string | null;

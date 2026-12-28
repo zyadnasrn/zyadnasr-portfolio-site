@@ -12,6 +12,13 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: `Projects — ${portfolioData.name}`,
   description: `Explore full-stack, commerce, and interactive frontend projects built by ${portfolioData.name}.`,
+  alternates: { canonical: "/projects" },
+  openGraph: {
+    title: `Projects — ${portfolioData.name}`,
+    description: `Explore full-stack, commerce, and interactive frontend projects built by ${portfolioData.name}.`,
+    url: "/projects",
+    images: [{ url: "/images/projects/nexus.webp", alt: "Selected projects" }],
+  },
 };
 
 export default async function ProjectsPage() {

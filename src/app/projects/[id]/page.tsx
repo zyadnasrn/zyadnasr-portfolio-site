@@ -29,6 +29,14 @@ export async function generateMetadata({ params }: ProjectDetailPageProps): Prom
   return {
     title: `${project.name} — ${portfolioData.name}`,
     description: project.description,
+    alternates: { canonical: `/projects/${project.id}` },
+    openGraph: {
+      title: `${project.name} — ${portfolioData.name}`,
+      description: project.description,
+      url: `/projects/${project.id}`,
+      images: project.image ? [{ url: project.image, alt: `${project.name} project screenshot` }] : undefined,
+      type: "article",
+    },
   };
 }
 
@@ -116,7 +124,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
         </section>
       </main>
       <Footer config={config} />
-      <AnalyticsTracker />
+      <AnalyticsTracker metaPixelId={config.metaPixelId} />
     </div>
   );
 }

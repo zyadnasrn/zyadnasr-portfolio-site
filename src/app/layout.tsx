@@ -5,6 +5,8 @@ import { portfolioData } from "@/data/portfolio";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { Analytics } from "@vercel/analytics/react";
 
+const siteUrl = "https://zyadnasr-portfolio-site.vercel.app";
+
 const plexSans = IBM_Plex_Sans({
   variable: "--font-plex-sans",
   subsets: ["latin"],
@@ -47,6 +49,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: `${portfolioData.name} — ${portfolioData.role}`,
   description: portfolioData.shortBio,
   keywords: [
@@ -71,16 +74,20 @@ export const metadata: Metadata = {
     title: `${portfolioData.name} — ${portfolioData.role}`,
     description: portfolioData.shortBio,
     siteName: `${portfolioData.monogram} Portfolio`,
+    url: siteUrl,
+    images: [{ url: "/avatar.png", width: 512, height: 512, alt: `${portfolioData.name} portrait` }],
   },
   twitter: {
     card: "summary_large_image",
     title: `${portfolioData.name} — ${portfolioData.role}`,
     description: portfolioData.shortBio,
+    images: ["/avatar.png"],
   },
   robots: {
     index: true,
     follow: true,
   },
+  alternates: { canonical: "/" },
 };
 
 export default function RootLayout({
@@ -119,6 +126,18 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: `${portfolioData.name} Portfolio`,
+              url: siteUrl,
+              author: { "@type": "Person", name: portfolioData.name },
+            }),
+          }}
         />
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
         <Analytics />

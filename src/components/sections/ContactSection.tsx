@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { portfolioData } from "@/data/portfolio";
 import { SiteConfig } from "@/lib/site-types";
+import { trackInternalConversion, trackMetaEvent } from "@/components/analytics/AnalyticsTracker";
 
 interface FieldErrors {
   name?: string;
@@ -52,6 +53,8 @@ export function ContactSection({ config }: { config?: SiteConfig }) {
       }
       setStatus("success");
       setFeedback(result.message || "Your message has been received.");
+      trackInternalConversion(window.location.pathname);
+      trackMetaEvent("Lead", { content_name: "Portfolio contact form" });
       setName(""); setEmail(""); setSubject(""); setMessage(""); setFieldErrors({});
     } catch {
       setStatus("error");
